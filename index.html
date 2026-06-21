@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алматинский Институт Технологий</title>
+  <meta name="description" content="ТОО «Алматинский Институт Технологий» — научно-техническая организация в области БПЛА, спутниковой навигации, цифровых технологий и инженерных систем." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --text: #172033;
+      --muted: #5f6c7b;
+      --primary: #0f4c81;
+      --primary-dark: #0a355b;
+      --card: #ffffff;
+      --line: #dfe7f1;
+      --accent: #2b7bbb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 86px 0 70px;
+      background:
+        radial-gradient(circle at top right, rgba(43, 123, 187, 0.18), transparent 36%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eaf3fb;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -1.4px;
+      color: var(--primary-dark);
+    }
+
+    .lead {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--primary);
+      border-color: var(--line);
+    }
+
+    .btn.secondary:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .hero-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(10, 53, 91, 0.10);
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      font-size: 22px;
+    }
+
+    .stat-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 16px;
+      background: #f7fafc;
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      color: var(--primary-dark);
+      letter-spacing: -0.7px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 210px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 45px rgba(10, 53, 91, 0.08);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #eaf3fb;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about {
+      background: white;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .about-text p:first-child {
+      margin-top: 0;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #f7fafc;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      display: inline-block;
+      margin-right: 10px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .contact {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      border-radius: 28px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      color: white;
+    }
+
+    .contact p {
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0;
+    }
+
+    .contact-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .contact-row {
+      display: block;
+      padding: 10px 0;
+      color: white;
+    }
+
+    .contact-row span {
+      display: block;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: white;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 56px 0;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .contact {
+        padding: 28px;
+      }
+
+      .brand-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Алматинский Институт Технологий">
+        <img class="brand-logo" src="logo.png" alt="Логотип Алматинского Института Технологий">
+        <div class="brand-text">Алматинский Институт Технологий</div>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#about">О компании</a>
+        <a href="#services">Направления</a>
+        <a href="#competence">Компетенции</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Научно-техническая организация</span>
+          <h1>Инженерные решения, исследования и технологические разработки</h1>
+          <p class="lead">
+            ТОО «Алматинский Институт Технологий» выполняет научно-исследовательские,
+            опытно-конструкторские и инженерные работы в области беспилотных авиационных
+            систем, спутниковой навигации, цифровых технологий и прикладных технических решений.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:info@spcait.kz">Написать на почту</a>
+            <a class="btn secondary" href="#services">Наши направления</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Ключевые направления</h3>
+          <p>
+            Мы объединяем научную экспертизу, инженерное проектирование, моделирование,
+            разработку документации, создание опытных образцов и проведение испытаний.
+          </p>
+          <div class="stat-list">
+            <div class="stat">
+              <strong>НИОКР и ОКР</strong>
+              Разработка технических решений и опытных образцов.
+            </div>
+            <div class="stat">
+              <strong>Инженерная документация</strong>
+              Технические задания, проекты, методики и отчёты.
+            </div>
+            <div class="stat">
+              <strong>Испытания и внедрение</strong>
+              Подготовка, сопровождение и анализ результатов испытаний.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container two-col">
+        <div class="section-title">
+          <h2>О компании</h2>
+          <p>
+            Алматинский Институт Технологий — организация, ориентированная на разработку
+            прикладных научно-технических решений для промышленности, транспорта,
+            агросектора, безопасности и цифровой экономики.
+          </p>
+        </div>
+        <div class="about-text">
+          <p>
+            Компания выполняет комплекс работ от анализа задачи и разработки концепции
+            до подготовки технической документации, моделирования, прототипирования,
+            испытаний и сопровождения внедрения.
+          </p>
+          <p>
+            Основной подход компании — сочетание научной обоснованности, инженерной
+            практичности и ориентации на результат, который может быть использован
+            заказчиком в реальных условиях эксплуатации.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Направления деятельности</h2>
+          <p>
+            Мы работаем на стыке инженерии, цифровых технологий, навигации, авиационных
+            систем и прикладных исследований.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">✈</div>
+            <h3>Беспилотные авиационные системы</h3>
+            <p>
+              Проектирование, моделирование, разработка и испытания беспилотных платформ,
+              полезных нагрузок и вспомогательных систем.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⌖</div>
+            <h3>GNSS и спутниковая навигация</h3>
+            <p>
+              Решения на основе спутниковой навигации, высокоточного позиционирования,
+              обработки навигационных данных и цифровых карт.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">◉</div>
+            <h3>Радиотехнические системы</h3>
+            <p>
+              Исследования и разработки в области радиолокации, пассивных систем,
+              сигналов и методов обработки измерительной информации.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">▣</div>
+            <h3>Цифровое моделирование</h3>
+            <p>
+              Математическое моделирование, цифровые двойники, расчётные модели,
+              анализ сценариев и инженерная визуализация.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⚙</div>
+            <h3>Инженерные разработки</h3>
+            <p>
+              Разработка экспериментальных образцов, стендов, подсистем, технических
+              решений и комплектов конструкторской документации.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">▦</div>
+            <h3>Агроинженерные технологии</h3>
+            <p>
+              Автоматизация, навигационные решения, цифровой мониторинг и технологии
+              точного применения ресурсов в агропромышленном комплексе.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="competence" class="about">
+      <div class="container two-col">
+        <div class="section-title">
+          <h2>Компетенции</h2>
+          <p>
+            Компания ориентирована на выполнение задач, где важны техническая точность,
+            документационное сопровождение и практическая реализуемость.
+          </p>
+        </div>
+        <ul class="check-list">
+          <li>Подготовка технических заданий, программ и методик испытаний.</li>
+          <li>Разработка научно-технических отчётов, проектной и конструкторской документации.</li>
+          <li>Создание экспериментальных образцов и стендов для проверки технических решений.</li>
+          <li>Моделирование, расчёты, анализ результатов и подготовка рекомендаций.</li>
+          <li>Сопровождение НИОКР, опытно-конструкторских работ и технологических проектов.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <h2>Связаться с нами</h2>
+            <p>
+              Напишите нам для обсуждения научно-технического проекта, инженерной задачи,
+              подготовки коммерческого предложения или сотрудничества.
+            </p>
+          </div>
+          <div class="contact-box">
+            <a class="contact-row" href="mailto:info@spcait.kz">
+              <span>Email</span>
+              info@spcait.kz
+            </a>
+            <div class="contact-row">
+              <span>Компания</span>
+              ТОО «Алматинский Институт Технологий»
+            </div>
+            <div class="contact-row">
+              <span>Город</span>
+              Алматы, Республика Казахстан
+            </div>
+            <div class="contact-row">
+              <span>Телефон</span>
+              +7 (707) 563-08-12
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> ТОО «Алматинский Институт Технологий». Все права защищены.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
